@@ -1,0 +1,280 @@
+.bmw-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 40fr) minmax(0, 54fr);
+  gap: 6%;
+  align-items: start;
+}
+
+.bmw-intro h2 {
+  margin: 14px 0 0;
+  text-wrap: balance;
+}
+
+.bmw-intro p + p {
+  margin-top: 1em;
+}
+
+.bmw-cards > div {
+  padding: clamp(20px, 2vw, 26px);
+  background: #f8f9fa;
+  border-radius: 4px;
+}
+
+.bmw-cards h3 {
+  font-size: 1.08rem;
+  line-height: 1.35;
+  letter-spacing: -.012em;
+}
+
+.bmw-cards p,
+.bmw-testing ul {
+  color: var(--muted);
+  margin: 10px 0 0;
+  font-size: .96rem;
+  line-height: 1.6;
+}
+
+.bmw-stats .stat {
+  font-weight: 450;
+  font-size: 2.5rem;
+  color: #3366b6;
+}
+
+.bmw-rows {
+  margin: 0;
+}
+
+.bmw-rows > div {
+  display: grid;
+  grid-template-columns: minmax(140px, 22%) 1fr;
+  gap: 24px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+
+.bmw-rows dt,
+.bmw-quote figcaption,
+.bmw-testing h4,
+.bmw-topics li {
+  font: 400 .8rem/1.55 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.bmw-rows dt {
+  color: var(--blue);
+  padding-top: .22em;
+}
+
+.bmw-rows dd {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.bmw-lessons > div {
+  grid-template-columns: 6em 1fr;
+  padding: 16px 0;
+  gap: 12px;
+  font-size: .96rem;
+}
+
+.bmw-topics {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  gap: 9px;
+  padding: 0;
+  margin: 0;
+}
+
+.bmw-topics li {
+  color: var(--muted);
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  font-size: .74rem;
+}
+
+.bmw-quote {
+  margin: 6px 0;
+  padding: 4px 0 4px clamp(14px, 2vw, 26px);
+  border-left: 3px solid var(--blue);
+}
+
+.bmw-quote blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: clamp(1.3rem, 2.1vw, 1.8rem);
+  line-height: 1.4;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.bmw-quote figcaption {
+  color: var(--muted);
+  margin: 14px 0 0;
+}
+
+.bmw-guide a {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* The original study arranges six whiteboard excerpts in a single mosaic. */
+.bmw-synthesis {
+  display: grid;
+  grid-template-columns: 36fr 26fr 38fr;
+  grid-template-areas:
+    "theme lighting parts"
+    "theme paint    parts"
+    "sales sketch   sketch";
+  gap: clamp(6px, .9vw, 14px);
+  align-items: center;
+}
+
+.bmw-synthesis a:nth-child(1) { grid-area: theme; }
+.bmw-synthesis a:nth-child(2) { grid-area: lighting; }
+.bmw-synthesis a:nth-child(3) { grid-area: paint; }
+.bmw-synthesis a:nth-child(4) { grid-area: parts; }
+.bmw-synthesis a:nth-child(5) { grid-area: sales; }
+.bmw-synthesis a:nth-child(6) { grid-area: sketch; }
+
+.bmw-synthesis a,
+.bmw-guide a,
+.bmw-demo {
+  min-width: 0;
+  cursor: zoom-in;
+}
+
+.bmw-synthesis img,
+.bmw-demo img {
+  border-radius: 5px;
+}
+
+/* Keep the original Vision Pro scene layers proportional at every width. */
+.bmw-scene {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 1102 / 626;
+  margin: 8px 0 0;
+  overflow: hidden;
+  background: #171411;
+  border-radius: 6px;
+}
+
+.bmw-scene > img {
+  position: absolute;
+  height: auto;
+}
+
+.bmw-scene > img:nth-child(1) { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bmw-scene > img:nth-child(2) { left: 14.5%; top: 11.5%; width: 71.1%; }
+.bmw-scene > img:nth-child(3) { left: 18.8%; top: 70.6%; width: 62.4%; }
+.bmw-scene > img:nth-child(4) { left: 24.3%; top: 59.4%; width: 53.6%; }
+
+.bmw-genius {
+  position: absolute;
+  left: 76.24%;
+  top: 58.07%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .53cqw;
+  width: 9.35%;
+  height: 15.34%;
+  text-align: center;
+  color: white;
+  background: rgb(127 127 127 / 30%);
+  backdrop-filter: blur(5px);
+  border-radius: .82cqw;
+  font: 500 .49cqw/1.5 Arial, sans-serif;
+  padding: .35cqw .55cqw;
+}
+
+.bmw-genius > img {
+  width: 3.36cqw;
+  height: auto;
+}
+
+.bmw-genius strong {
+  position: relative;
+  width: 100%;
+  font-size: .54cqw;
+  padding: .23cqw 0;
+}
+
+.bmw-genius strong img {
+  position: absolute;
+  left: 0;
+  top: .2cqw;
+  width: .82cqw;
+  border-radius: 50%;
+}
+
+.bmw-genius strong::after {
+  content: '‹';
+  position: absolute;
+  left: .25cqw;
+  top: .17cqw;
+}
+
+.bmw-testing h4 {
+  margin: 20px 0 0;
+  color: var(--muted);
+}
+
+.bmw-testing ul {
+  padding-left: 1.1em;
+  list-style: disc;
+}
+
+.bmw-testing li {
+  padding-left: .18em;
+}
+
+.bmw-testing li + li {
+  margin-top: 8px;
+}
+
+.bmw-testing li::marker {
+  color: var(--blue);
+}
+
+@media (max-width: 1020px) {
+  .bmw-intro {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .bmw-intro h2 {
+    text-wrap: pretty;
+  }
+}
+
+@media (max-width: 660px) {
+  .bmw-rows > div {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .bmw-synthesis {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "theme theme"
+      "lighting paint"
+      "sales parts"
+      "sketch sketch";
+  }
+
+  .bmw-topics li {
+    font-size: .7rem;
+  }
+}
