@@ -129,13 +129,72 @@ a.textlink:hover,footer a:hover,.project:hover .textlink{text-decoration:underli
 .steps li{display:flex;gap:9%;padding:20px 0;border-bottom:1px solid var(--line);counter-increment:steps}
 .steps li:before{content:counter(steps,decimal-leading-zero);font:400 .81rem/1.8 var(--mono);color:var(--blue)}
 .steps p{font-size:.97rem}
-.travel{grid-template-columns:1.35fr 1fr;align-items:center}
-.photos{aspect-ratio:1.83;position:relative;background:url(assets/about-me-07.webp) center/cover;margin:0 12px}
-.photos img{position:absolute;object-fit:cover;height:66%;width:auto;border-radius:6%;box-shadow:0 0 0 3px white,0 3px 10px #20242a35}
-.photos img:nth-child(1){left:0;top:12%;transform:rotate(5deg)}
-.photos img:nth-child(2){left:22%;top:31%;transform:rotate(-5deg)}
-.photos img:nth-child(3){left:54%;top:9%;transform:rotate(8deg)}
-.photos img:nth-child(4){right:0;top:39%;transform:rotate(1deg)}
+/* Travel prints */
+.travel{display:grid;gap:clamp(20px,3vw,38px);grid-template-columns:minmax(0,1fr)}
+.travel p{max-width:76ch}
+.prints{position:relative;container-type:inline-size}
+.snapshots{position:relative;isolation:isolate;aspect-ratio:100/52}
+.snapshots:before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:url(assets/about-me-07.webp) center/52% auto repeat;
+ mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent);
+}
+.snapshots a{
+ position:absolute;left:var(--x);top:var(--y);width:var(--w);height:42%;
+ transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--angle));z-index:var(--layer,1);
+ padding:clamp(2.5px,.43cqw,5px);background:white;border-radius:9% / 7%;
+ box-shadow:0 .24cqw .55cqw #2323220a,0 .42cqw 1.12cqw #22232c1a;
+ cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+ transition:transform .24s ease-out,box-shadow .24s ease-out;
+}
+.snapshots img{width:100%;height:100%;object-fit:cover;border-radius:7% / 5.5%;pointer-events:none}
+.snapshots a:nth-child(1){--x:1.7%;--y:6%;--w:20.6%;--angle:6deg}
+.snapshots a:nth-child(2){--x:15.5%;--y:16%;--w:18.5%;--angle:-5deg;--layer:2}
+.snapshots a:nth-child(3){--x:33.2%;--y:3%;--w:15.5%;--angle:8deg}
+.snapshots a:nth-child(4){--x:45.5%;--y:14%;--w:16.3%;--angle:2deg;--layer:2}
+.snapshots a:nth-child(5){--x:61%;--y:5%;--w:17.8%;--angle:-7deg}
+.snapshots a:nth-child(6){--x:76.8%;--y:12%;--w:18.2%;--angle:6deg;--layer:2}
+.snapshots a:nth-child(7){--x:3.5%;--y:49%;--w:17.2%;--angle:-7deg}
+.snapshots a:nth-child(8){--x:18.7%;--y:55%;--w:25.2%;--angle:5deg;--layer:3}
+.snapshots a:nth-child(9){--x:40.5%;--y:47%;--w:16.6%;--angle:-8deg}
+.snapshots a:nth-child(10){--x:53.3%;--y:55%;--w:17.5%;--angle:4deg;--layer:3}
+.snapshots a:nth-child(11){--x:66.4%;--y:46%;--w:17%;--angle:-6deg}
+.snapshots a:nth-child(12){--x:82%;--y:54%;--w:16%;--angle:6deg;--layer:3}
+.snapshots a:nth-child(5) img{object-position:center 55%}
+.snapshots a:nth-child(6) img{object-position:center 64%}
+.snapshots a:nth-child(7) img{object-position:center 77%}
+.snapshots a:nth-child(8) img{object-position:41% center}
+.snapshots a:nth-child(10) img{object-position:center 78%}
+.snapshots a:is(:focus-visible,.dragging){
+ z-index:1000;transform:translate(var(--dx,0),var(--dy,0)) scale(1.06);
+ box-shadow:0 10px 25px #1418292b;
+}
+@media(hover:hover){
+ .snapshots a:hover{
+  z-index:1000;transform:translate(var(--dx,0),var(--dy,0)) translateY(-4%) scale(1.09);
+  box-shadow:0 10px 25px #1418292b;
+ }
+}
+.snapshots a.dragging{cursor:grabbing;transition:none}
+.reset-photos{position:absolute;right:0;top:100%;padding:9px 2px;color:var(--blue);font:500 .8rem/1.5 var(--mono)}
+.reset-photos:hover{text-decoration:underline}
+@container(max-width:620px){
+ .snapshots{aspect-ratio:100/126}
+ .snapshots:before{background-size:100% auto}
+ .snapshots a{height:27%;box-shadow:0 .6cqw 2.2cqw #22232c21}
+ .snapshots a:nth-child(1){--x:1.8%;--y:5%;--w:31.8%}
+ .snapshots a:nth-child(2){--x:22%;--y:11%;--w:28%}
+ .snapshots a:nth-child(3){--x:51.4%;--y:3%;--w:24.7%}
+ .snapshots a:nth-child(4){--x:72%;--y:11%;--w:26%}
+ .snapshots a:nth-child(5){--x:5%;--y:34%;--w:26.4%}
+ .snapshots a:nth-child(6){--x:26%;--y:40%;--w:27.7%}
+ .snapshots a:nth-child(7){--x:48.2%;--y:32%;--w:26.5%}
+ .snapshots a:nth-child(8){--x:68.4%;--y:41%;--w:30%;--angle:5deg}
+ .snapshots a:nth-child(9){--x:2%;--y:64%;--w:27%}
+ .snapshots a:nth-child(10){--x:24%;--y:71%;--w:28%}
+ .snapshots a:nth-child(11){--x:47.5%;--y:63%;--w:26.5%}
+ .snapshots a:nth-child(12){--x:72%;--y:70%;--w:25%}
+}
 .invitation{align-items:flex-start}
 .invitation h2{max-width:24ch;font-size:clamp(34px,4vw,57px);line-height:1.12}
 
@@ -249,7 +308,6 @@ dialog[open]{display:flex;flex-direction:column}
  .project{grid-template-columns:1fr 1fr}
  .metrics>div{padding-inline:14px}
  .grid-3:not(.fieldnotes,.bmw-guide){gap:14px}
- .travel{grid-template-columns:1fr 1fr}
 }
 @media(max-width:720px){
  :root{--pad:5.65vw;--space:42px}
@@ -277,7 +335,6 @@ dialog[open]{display:flex;flex-direction:column}
  .diagram span{bottom:12px;font-size:clamp(9px,2.4vw,11px)}
  .project h3{font-size:1.47rem}
  .project p,.steps p{font-size:.98rem}
- .photos{width:min(95%,400px);margin:5px auto 18px}
  .case-hero h1{font-size:clamp(32px,8.1vw,46px);margin:12px 0 22px}
  .case-hero .facts{grid-template-columns:1fr 1fr;gap:16px;margin-top:26px;padding-top:22px}
  .case-hero .facts dd{font-size:.89rem}
@@ -346,4 +403,20 @@ dialog[open]{display:flex;flex-direction:column}
  .metrics:not(.pilot)>div{padding-inline:10px}
  .metrics:not(.pilot)>div:first-child{padding-left:0}
  .metrics dt{font-size:.69rem}
+}
+
+
+/* Let the photos fill the viewer without a white page around them. */
+dialog.photo-viewer{background:transparent;color:white;overflow:visible}
+dialog.photo-viewer::backdrop{background:#111319f5}
+.photo-viewer .viewer-frame:not(.enlarged){overflow:hidden;touch-action:pan-y pinch-zoom}
+.photo-viewer .viewer-controls{border:0;padding:0 0 12px;gap:9px;justify-content:center}
+.photo-viewer .viewer-controls p{display:block;color:white;font:500 .85rem var(--mono);margin-right:8px}
+.photo-viewer .viewer-controls button{border:1px solid #ffffff50;border-radius:24px;min-width:44px;min-height:44px;padding:0 16px}
+.photo-viewer .viewer-controls button[aria-label]{font:500 1.25rem Inter,sans-serif;padding:0}
+.photo-viewer .viewer-controls button:hover{background:white;color:var(--ink)}
+@media(max-width:440px){
+ .photo-viewer .viewer-controls{gap:5px}
+ .photo-viewer .viewer-controls button{font-size:.76rem;padding:0 8px}
+ .photo-viewer .viewer-controls p{font-size:.72rem;margin-right:2px}
 }
