@@ -14,7 +14,7 @@
  <link rel="icon" href="assets/icon.png">
  <link rel="icon" href="assets/icon-dark.png" media="(prefers-color-scheme:dark)">
  <link rel="preload" href="assets/inter-400.woff2" as="font" type="font/woff2" crossorigin>
- <link rel="stylesheet" href="portfolio.css">
+ <link rel="stylesheet" href="portfolio.css"><script defer src="journeys.js"></script>
  <script defer src="portfolio.js"></script>
 </head>
 <body class="deloitte case">
@@ -169,38 +169,52 @@
       <p>I built each archetype around attitudes and experiences that surfaced in interviews. Each guided a different part of the portal.</p>
     </div>
   </div>
-  <div class="grid-3 fieldnotes journeys">
-    <div class="journey">
-      <a href="assets/deloitte-dmv.webp"><img class="media" width="1936" height="1428" loading="lazy" src="assets/deloitte-dmv.webp" alt="DMV journey map showing appointment scheduling, document preparation and a virtual queue"><span>View journey map ↗</span></a>
-      <div class="card">
-      <div class="label">DMV · Tennessee</div>
-      <h3>Rachel Rodriguez</h3>
-      <p class="caption">The Digital Native · Age 21</p>
-      <p><strong>Needs</strong><br>Speed, transparency and contactless service.</p>
-      <p><strong>Pain points</strong><br>Confusing documents, long waits and no real-time updates.</p>
-      <p>“Why can’t I just upload everything and show up when it’s my turn?”</p>
+  <div class="journeys fieldnotes" role="region" aria-roledescription="carousel" aria-label="Public service journeys">
+    <div class="journey-nav">
+      <div class="journey-choices" role="group" aria-label="Choose a service">
+        <button type="button" aria-current="true">DMV</button>
+        <button type="button">Healthcare</button>
+        <button type="button">Disaster relief</button>
+      </div>
+      <div class="journey-controls">
+        <span class="journey-status" role="status" aria-label="Current journey">01 / 03</span>
+        <button class="journey-prev" type="button" aria-label="Previous journey" aria-disabled="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"></path></svg></button>
+        <button class="journey-next" type="button" aria-label="Next journey"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"></path></svg></button>
       </div>
     </div>
-    <div class="journey">
-      <a href="assets/deloitte-healthcare.webp"><img class="media" width="1936" height="1428" loading="lazy" src="assets/deloitte-healthcare.webp" alt="Healthcare journey map showing coverage questions, billing barriers and payment reminders"><span>View journey map ↗</span></a>
-      <div class="card">
-      <div class="label">Healthcare · Michigan</div>
-      <h3>Sean Thompson</h3>
-      <p class="caption">The Navigating Professional · Age 28</p>
-      <p><strong>Needs</strong><br>Information in one place, secure documents and proactive communication.</p>
-      <p><strong>Pain points</strong><br>Scattered records, unclear bills and inconsistent follow-up.</p>
-      <p>“Everything’s scattered. I want one secure place to manage my care.”</p>
+    <div class="journey-track" tabindex="0" role="group" aria-label="Journey maps and profiles. Use the left and right arrow keys to change journeys.">
+      <div class="journey" role="group" aria-roledescription="slide" aria-label="1 of 3, DMV">
+        <div class="journey-profile">
+          <div class="label">DMV · Tennessee</div>
+          <h3>Rachel Rodriguez</h3>
+          <p class="caption">The Digital Native · Age 21</p>
+          <p><strong>Needs</strong><br>Speed, transparency and contactless service.</p>
+          <p><strong>Pain points</strong><br>Confusing documents, long waits and no real-time updates.</p>
+          <blockquote>“Why can’t I just upload everything and show up when it’s my turn?”</blockquote>
+        </div>
+        <a href="assets/deloitte-dmv.webp"><img class="media" width="1936" height="1428" loading="lazy" src="assets/deloitte-dmv.webp" alt="DMV journey map showing appointment scheduling, document preparation and a virtual queue"><span>Enlarge journey map ↗</span></a>
       </div>
-    </div>
-    <div class="journey">
-      <a href="assets/deloitte-disaster.webp"><img class="media" width="1936" height="1428" loading="lazy" src="assets/deloitte-disaster.webp" alt="Disaster relief journey map showing eligibility checks, lost paperwork and application updates"><span>View journey map ↗</span></a>
-      <div class="card">
-      <div class="label">Disaster relief · North Carolina</div>
-      <h3>Rural Baby Boomers</h3>
-      <p class="caption">The Vulnerable Majority · Ages 50–75+</p>
-      <p><strong>Needs</strong><br>Simple steps, trust and offline access.</p>
-      <p><strong>Pain points</strong><br>Lost documents, no internet access and complex forms.</p>
-      <p>“I lost everything in the flood. I didn’t even know where to start.”</p>
+      <div class="journey" role="group" aria-roledescription="slide" aria-label="2 of 3, Healthcare">
+        <div class="journey-profile">
+          <div class="label">Healthcare · Michigan</div>
+          <h3>Sean Thompson</h3>
+          <p class="caption">The Navigating Professional · Age 28</p>
+          <p><strong>Needs</strong><br>Information in one place, secure documents and proactive communication.</p>
+          <p><strong>Pain points</strong><br>Scattered records, unclear bills and inconsistent follow-up.</p>
+          <blockquote>“Everything’s scattered. I want one secure place to manage my care.”</blockquote>
+        </div>
+        <a href="assets/deloitte-healthcare.webp"><img class="media" width="1936" height="1428" loading="lazy" src="assets/deloitte-healthcare.webp" alt="Healthcare journey map showing coverage questions, billing barriers and payment reminders"><span>Enlarge journey map ↗</span></a>
+      </div>
+      <div class="journey" role="group" aria-roledescription="slide" aria-label="3 of 3, Disaster relief">
+        <div class="journey-profile">
+          <div class="label">Disaster relief · North Carolina</div>
+          <h3>Rural Baby Boomers</h3>
+          <p class="caption">The Vulnerable Majority · Ages 50–75+</p>
+          <p><strong>Needs</strong><br>Simple steps, trust and offline access.</p>
+          <p><strong>Pain points</strong><br>Lost documents, no internet access and complex forms.</p>
+          <blockquote>“I lost everything in the flood. I didn’t even know where to start.”</blockquote>
+        </div>
+        <a href="assets/deloitte-disaster.webp"><img class="media" width="1936" height="1428" loading="lazy" src="assets/deloitte-disaster.webp" alt="Disaster relief journey map showing eligibility checks, lost paperwork and application updates"><span>Enlarge journey map ↗</span></a>
       </div>
     </div>
   </div>

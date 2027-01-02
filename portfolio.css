@@ -233,11 +233,56 @@ cite,figcaption{margin-top:10px}
 a[href$=".webp"]{cursor:zoom-in;display:block}
 .board img,.fieldnotes img{border-radius:4px;border:1px solid var(--line)}
 .board{margin:0 auto;max-width:920px}
-.journey{display:flex;flex-direction:column;gap:12px;min-width:0}
-.journey .card{flex:1}
-.journey a span{display:inline-block;font:500 .825rem/1.5 var(--mono);color:var(--blue);margin-top:8px}
+/* Show each service with its own map. Without JS, all three print in reading order. */
+.journeys{width:100%;min-width:0;container-type:inline-size}
+.journey-nav{display:none;justify-content:space-between;align-items:stretch;gap:12px;border-bottom:1px solid var(--line);margin:6px 0 clamp(24px,3.6cqw,40px)}
+.journey-choices,.journey-controls{display:flex;align-items:center}
+.journey-choices{gap:clamp(18px,3.5cqw,40px);align-items:stretch}
+.journey-choices button{position:relative;color:var(--muted);font-weight:500;font-size:1rem;padding:0 0 10px;min-height:44px}
+.journey-choices button:is([aria-current],:hover){color:var(--blue)}
+.journey-choices button[aria-current]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--blue)}
+.journey-status{font:500 .84rem/1.5 var(--mono);white-space:nowrap;color:var(--muted);margin-right:12px}
+.journey-controls{gap:10px;padding-bottom:14px}
+.journey-controls button{
+ display:grid;place-items:center;padding:0;width:44px;height:44px;border-radius:50%;
+ border:1px solid var(--blue);color:var(--blue);transition:color .18s,background .18s,border-color .18s
+}
+.journey-controls .journey-next,.journey-controls button:hover{background:var(--blue);color:white}
+.journey-controls button[aria-disabled=true]{color:#9199a5;border-color:var(--line);background:white;cursor:default}
+.journey-track{display:grid;gap:clamp(28px,5cqw,56px)}
+.journey{
+ display:grid;grid-template-columns:minmax(0,36fr) minmax(0,59fr);gap:5cqw;align-items:start;
+ min-width:0;scroll-snap-align:start;scroll-snap-stop:always;break-inside:avoid
+}
+.journey h3{font-size:clamp(24px,2.9cqw,32px);margin:10px 0 5px;line-height:1.2}
+.journey-profile p:not(.caption){font-size:1rem;margin-top:clamp(16px,2.2cqw,24px)}
+.journey-profile strong{line-height:1.85}
+.journey-profile blockquote{font-size:clamp(18px,2cqw,22px);line-height:1.45;margin:clamp(20px,2.8cqw,32px) 0 0;padding-left:16px;border-left-width:2px}
+.journey a{align-self:start;min-width:0}
+.journey a:focus-visible{outline-offset:-3px}
+.journey a span{display:inline-block;font:500 .825rem/1.5 var(--mono);color:var(--blue);margin-top:12px}
 .journey a:is(:hover,:focus-visible) span{text-decoration:underline}
 .journey a:hover img{border-color:var(--blue)}
+@media screen{
+ .js .journey-nav{display:flex}
+ .journey-track{
+  position:relative;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;
+  overscroll-behavior-x:contain;scroll-snap-type:x mandatory
+ }
+ .js .journey-track{scrollbar-width:none}
+ .js .journey-track::-webkit-scrollbar{display:none}
+}
+@container(max-width:780px){
+ .journey{grid-template-columns:minmax(0,1fr);gap:25px;align-content:start}
+ .journey-profile blockquote{max-width:55ch}
+}
+@container(max-width:535px){
+ .journey-nav{flex-direction:column-reverse;gap:6px;margin-top:0}
+ .journey-controls{padding-bottom:0}
+ .journey-status{margin-right:auto}
+ .journey-choices{gap:8px;justify-content:space-between}
+ .journey-choices button{font-size:clamp(.825rem,4.25cqw,.98rem);padding:0}
+}
 .portal-board{width:100%;max-width:none}
 .portal-art{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.85fr);align-items:center;gap:3%;padding:3% 5% 3% 3%;background:#000;border-radius:5px;overflow:hidden}
 .portal-art a{width:100%}
